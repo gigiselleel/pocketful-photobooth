@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocketful | Aesthetic Photo Booth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="app-title"><i class="ri-sparkle-fill"></i> Pocketful</h1>
+    </header>
+
+    <main class="photobooth-container">
+        
+        <div id="sidebarMenu" class="sidebar-menu">
+            <button id="closeSidebar" class="close-sidebar-btn"><i class="ri-close-line"></i></button>
+            <div class="control-group">
+                <section class="options-section">
+                    <h3><i class="ri-camera-lens-line"></i> Filters</h3>
+                    <div class="options-list" id="filterOptions">
+                        <button data-filter="none" class="option-btn active-option">Normal</button>
+                        <button data-filter="grayscale" class="option-btn">Mono</button>
+                        <button data-filter="sepia" class="option-btn">Vintage</button>
+                        <button data-filter="hue-rotate" class="option-btn">Pop</button>
+                        <button data-filter="blur" class="option-btn">Soft Focus</button>
+                    </div>
+                </section>
+
+                <section class="options-section">
+                    <h3><i class="ri-image-line"></i> Frames</h3>
+                    <div class="options-list" id="frameOptions">
+                        <button data-frame="none" class="option-btn active-frame">None</button>
+                        <button data-frame="polaroid" class="option-btn">Polaroid</button>
+                        <button data-frame="minimal" class="option-btn">Minimal</button>
+                    </div>
+                </section>
+
+                <section class="options-section">
+                    <h3><i class="ri-magic-line"></i> Stickers</h3>
+                    <div class="options-list" id="stickerOptions">
+                        <button data-sticker="heart" class="option-btn sticker-select-btn">
+                            <i class="ri-heart-fill"></i> Heart
+                        </button>
+                        <button data-sticker="star" class="option-btn sticker-select-btn">
+                            <i class="ri-star-fill"></i> Star
+                        </button>
+                        <button data-sticker="clear" class="option-btn sticker-select-btn clear-sticker-btn">
+                            <i class="ri-close-circle-line"></i> Clear
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <div class="camera-area-wrapper">
+            <button id="openSidebar" class="toggle-sidebar-btn action-button">
+                <i class="ri-settings-4-line"></i> Options
+            </button>
+
+            <button id="snapButton" class="action-button snap-btn">
+                <i class="ri-shutter-line"></i> SNAP
+            </button>
+        
+            <div class="camera-area">
+                <canvas id="liveCanvas" class="live-canvas-style"></canvas> 
+                
+                <video id="videoElement" autoplay muted playsinline style="display:none;"></video>
+                
+                <canvas id="canvasElement" style="display:none;"></canvas>
+                
+                <div id="countdown" class="countdown-timer"></div>
+                <div class="shutter-effect"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="photoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2><i class="ri-check-line"></i> Saved to Pocketful!</h2>
+            <img id="finalPhoto" src="" alt="Captured Photo">
+            <a id="downloadLink" download="pocketful_photo.png" class="action-button download-btn">
+                <i class="ri-download-line"></i> Download Photo
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

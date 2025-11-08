@@ -1,0 +1,257 @@
+/* General Setup and Modern Aesthetic */
+:root {
+    --primary-color: #6A9CFD; /* Soft Sky Blue/Light Cerulean (Primary Action) */
+    --secondary-color: #A9D4FF; /* Very Light Pastel Blue (Accent/Border) */
+    --accent-color: #FFC0CB; /* Soft Pink/Peach (Highlight/Hover) */
+    --background-color: #f7f9fc; /* Very Light Gray/Off-White */
+    --text-color: #333;
+    --title-font: 'Pacifico', cursive; 
+    --body-font: 'Montserrat', sans-serif;
+    --shadow-light: 4px 4px 8px rgba(0, 0, 0, 0.08);
+    --shadow-inset: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+    --sidebar-width: 350px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #B9D7EA 100%); 
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.app-title {
+    font-family: var(--title-font);
+    font-size: 2.8rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+/* Main Layout */
+.photobooth-container {
+    flex-grow: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; 
+    width: 100%;
+}
+
+/* Camera Area (Wrapper untuk tombol dan area kamera) */
+.camera-area-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px; 
+    margin: 0 auto;
+    padding-bottom: 80px; 
+}
+
+.camera-area {
+    position: relative;
+    background-color: #222;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding-top: 75%; 
+    height: 0; 
+}
+
+.live-canvas-style {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    transition: filter 0.5s ease-in-out;
+}
+
+/* Sidebar Kontrol (Pop-up dari kanan) */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--sidebar-width);
+    max-width: 90vw;
+    height: 100%;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out;
+    padding: 20px;
+    padding-top: 80px;
+    overflow-y: auto;
+}
+
+.sidebar-menu.open {
+    transform: translateX(0);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.close-sidebar-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Tombol Toggle Sidebar */
+.toggle-sidebar-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.toggle-sidebar-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Tombol SNAP (Dipindahkan ke bawah tengah) */
+.snap-btn {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(50%);
+    width: 150px;
+    height: 50px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 20px rgba(106, 156, 253, 0.5);
+    z-index: 20;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.snap-btn:hover {
+    transform: translateX(-50%) translateY(50%) scale(1.05);
+    background-color: #5587E9;
+}
+
+/* Countdown Timer & Shutter */
+.countdown-timer {
+    color: var(--accent-color); 
+    text-shadow: 4px 4px 0 var(--primary-color);
+    position: absolute;
+    font-size: 8rem;
+    font-family: var(--title-font);
+    opacity: 0;
+    z-index: 10;
+    animation: countdown-pulse 1s forwards;
+}
+
+/* Option Sections */
+.options-section h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 10px;
+}
+
+.options-section h3 i {
+    color: var(--secondary-color);
+    margin-right: 5px;
+    animation: pulse 1.5s infinite;
+}
+
+.option-btn {
+    padding: 8px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    border-radius: 8px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-light);
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    box-shadow: 0 0 15px rgba(255, 192, 203, 0.7); 
+}
+
+.active-option, .active-frame {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    box-shadow: var(--shadow-inset) !important;
+    transform: scale(0.98);
+}
+
+.clear-sticker-btn {
+    color: #ff4d4d;
+}
+
+/* Modal Styling */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    /* ... (gaya modal SAMA) ... */
+}
+
+#finalPhoto {
+    border: 8px solid var(--secondary-color);
+    /* ... (gaya finalPhoto SAMA) ... */
+}
+
+.download-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.download-btn:hover {
+    background-color: #92C6FF; 
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .camera-area-wrapper {
+        padding-bottom: 100px;
+    }
+    .sidebar-menu {
+        width: 100%;
+        max-width: 100vw;
+    }
+    .toggle-sidebar-btn {
+        top: 10px;
+        right: 10px;
+    }
+}
